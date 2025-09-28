@@ -1,0 +1,63 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+      # ?? ?? : create, update
+      # ??? ?? : update , validate
+      # ?? : validate , none
+    properties:
+      hibernate:
+        format_sql: true #To beautify or pretty print the SQL
+        show_sql: true #show sql
+
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      minimum-idle: 15
+      maximum-pool-size: 20
+      connection-timeout: 10000
+      idle-timeout: 600000
+    jdbc-url: jdbc:mariadb://localhost:3306/main?useUnicode=true&characterEncoding=utf8mb4&characterSetResults=utf8mb4
+    username: root
+    password: root
+
+alphadb:
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    jdbc-url: jdbc:mariadb://localhost:3306/alpha?useUnicode=true&characterEncoding=utf8mb4&characterSetResults=utf8mb4
+    username: root
+    password: root
+    hikari:
+      minimum-idle: 15
+      maximum-pool-size: 20
+      connection-timeout: 10000
+      idle-timeout: 600000
+
+# Maria db
+betadb:
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    jdbc-url: jdbc:mariadb://localhost:3306/beta?useUnicode=true&characterEncoding=utf8mb4&characterSetResults=utf8mb4
+    username: root
+    password: root
+    hikari:
+      minimum-idle: 15
+      maximum-pool-size: 20
+      connection-timeout: 10000
+      idle-timeout: 600000
+
+# Oracle db
+oracledb:
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    jdbc-url: jdbc:oracle:thin:@localhost:1521:XE
+    username: devuser
+    password: dev1234
+    hikari:
+      minimum-idle: 15
+      maximum-pool-size: 20
+      connection-timeout: 10000
+      idle-timeout: 600000
+
+server:
+  port: 8085
